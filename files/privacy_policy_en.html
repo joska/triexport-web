@@ -119,7 +119,7 @@
   <div class="container">
 
     <h1>Privacy Policy</h1>
-    <p class="last-updated"><strong>Last updated: June 11, 2026</strong></p>
+    <p class="last-updated"><strong>Last updated: December 27, 2026</strong></p>
     <p class="intro">This Privacy Policy describes how TriExport ("the App"), developed by Josef Sekava, handles information when You use the App, and explains Your privacy rights.</p>
 
     <hr>
@@ -147,7 +147,7 @@
     <ul>
       <li>Workout type, start time, and segment breakdown (swim, bike, run, transitions)</li>
       <li>GPS route data recorded by Apple Watch</li>
-      <li>Heart rate, cadence, and cycling power samples</li>
+      <li>Heart rate, step count (used to work out running cadence), cycling cadence, and running and cycling power samples</li>
     </ul>
     <p>This data:</p>
     <ul>
@@ -160,12 +160,17 @@
     <h3>Generated GPX Files</h3>
     <p>The App writes GPX files to Your Device's temporary storage so You can share them via the iOS share sheet (for example, to upload them to Strava). What happens to a file after You share it is governed by the destination service's own privacy policy, not Ours.</p>
 
+    <h3>Route Map (Apple Maps)</h3>
+    <p>The App shows the route of a workout on a map from Apple Maps. To load the map, Your Device asks Apple for the area around the route. The route itself is drawn on Your Device. Apple handles these requests under its own privacy policy.</p>
+
     <h3>Crash and Error Reporting (Sentry)</h3>
     <p>We use <strong>Sentry</strong> (Sentry, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA) for crash and error reporting to improve App stability. When a crash or error occurs, Sentry may automatically collect:</p>
     <ul>
       <li>Device type and operating system version</li>
+      <li>Language, region and time zone settings</li>
       <li>App version</li>
-      <li>Error stack trace</li>
+      <li>Error stack trace, the step that failed, and which kinds of screen were opened before it</li>
+      <li>An approximate location, such as a city, which Sentry works out from the IP address</li>
     </ul>
     <p>This diagnostic data is used solely for diagnosing and fixing technical issues. We have configured Sentry so that it does <strong>not</strong> collect any user-identifying information or workout content. Crash data is transmitted securely over HTTPS and retained by Sentry in accordance with their data retention policies. For more information, see <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry's Privacy Policy</a>.</p>
 
@@ -174,20 +179,20 @@
       <p style="margin-bottom: 0.5rem;">Beyond the crash reporting above, We explicitly do <strong>not</strong> collect:</p>
       <ul>
         <li>Names, email addresses, or any account information</li>
-        <li>Location data outside of the GPS samples already stored in Your HealthKit workouts (which never leave Your Device through the App)</li>
+        <li>Your precise location. The App never asks for it, and the GPS samples in Your HealthKit workouts leave Your Device only in files You share</li>
         <li>Analytics, telemetry, or usage statistics</li>
         <li>Payment information</li>
         <li>Device contacts, photos, or camera data</li>
         <li>Any other Personal Data</li>
       </ul>
     </div>
-    <p>TriExport contains no advertising frameworks. The only network calls the App makes are crash reports sent to Sentry as described above.</p>
+    <p>TriExport contains no advertising frameworks. The only network calls the App makes by itself are crash and error reports sent to Sentry and requests to Apple Maps, as described above.</p>
 
     <hr>
 
     <h2>Legal Basis for Processing (GDPR)</h2>
     <p>For users in the European Economic Area, the United Kingdom, or Switzerland: all processing of Your workout data occurs locally on Your Device and We never receive or store that data, so no controller-side processing of HealthKit data under the GDPR takes place. Apple acts as the data controller for HealthKit data on Your Device in accordance with Apple's Privacy Policy.</p>
-    <p>For crash and error reporting via Sentry, the legal basis is Our <strong>legitimate interest</strong> (Article 6(1)(f) GDPR) in maintaining a stable and functional application. Only technical diagnostic data (device type, OS version, App version, and error stack trace) is processed — no workout content or user-identifying information is included.</p>
+    <p>For crash and error reporting via Sentry, the legal basis is Our <strong>legitimate interest</strong> (Article 6(1)(f) GDPR) in maintaining a stable and functional application. Only the technical diagnostic data listed under Crash and Error Reporting is processed — no workout content or user-identifying information is included.</p>
 
     <hr>
 
