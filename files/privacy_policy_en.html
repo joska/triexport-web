@@ -163,8 +163,8 @@
     <h3>Route Map (Apple Maps)</h3>
     <p>The App shows the route of a workout on a map from Apple Maps. To load the map, Your Device asks Apple for the area around the route. The route itself is drawn on Your Device. Apple handles these requests under its own privacy policy.</p>
 
-    <h3>Crash and Error Reporting (Sentry)</h3>
-    <p>We use <strong>Sentry</strong> (Sentry, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA) for crash and error reporting to improve App stability. When a crash or error occurs, Sentry may automatically collect:</p>
+    <h3>Crash, Error and Performance Diagnostics (Sentry)</h3>
+    <p>We use <strong>Sentry</strong> (Sentry, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA) to improve App stability. When a crash or error occurs, Sentry may automatically collect:</p>
     <ul>
       <li>Device type and operating system version</li>
       <li>Language, region and time zone settings</li>
@@ -172,27 +172,33 @@
       <li>Error stack trace, the step that failed, and which kinds of screen were opened before it</li>
       <li>An approximate location, such as a city, which Sentry works out from the IP address</li>
     </ul>
-    <p>This diagnostic data is used solely for diagnosing and fixing technical issues. We have configured Sentry so that it does <strong>not</strong> collect any user-identifying information or workout content. Crash data is transmitted securely over HTTPS and retained by Sentry in accordance with their data retention policies. For more information, see <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry's Privacy Policy</a>.</p>
+    <p>Sentry also receives:</p>
+    <ul>
+      <li>A record of each time the App is opened: when, for how long, the App version, and whether it crashed. Each record has a random ID that changes with every launch, so records can't be linked to You or Your Device</li>
+      <li>Timings of a sample of App operations, such as loading a screen</li>
+      <li>Short messages when the App can't continue, for example because Apple Health access is missing or no email app is set up</li>
+    </ul>
+    <p>This diagnostic data is used solely for diagnosing and fixing technical issues. We have configured Sentry so that it does <strong>not</strong> collect any user-identifying information or workout content. Diagnostic data is transmitted securely over HTTPS and retained by Sentry in accordance with their data retention policies. For more information, see <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry's Privacy Policy</a>.</p>
 
     <h3>Data We Do Not Collect</h3>
     <div class="not-collected">
-      <p style="margin-bottom: 0.5rem;">Beyond the crash reporting above, We explicitly do <strong>not</strong> collect:</p>
+      <p style="margin-bottom: 0.5rem;">Beyond the diagnostics above, We explicitly do <strong>not</strong> collect:</p>
       <ul>
         <li>Names, email addresses, or any account information</li>
         <li>Your precise location. The App never asks for it, and the GPS samples in Your HealthKit workouts leave Your Device only in files You share</li>
-        <li>Analytics, telemetry, or usage statistics</li>
+        <li>Analytics about how You use the App, or advertising data</li>
         <li>Payment information</li>
         <li>Device contacts, photos, or camera data</li>
         <li>Any other Personal Data</li>
       </ul>
     </div>
-    <p>TriExport contains no advertising frameworks. The only network calls the App makes by itself are crash and error reports sent to Sentry and requests to Apple Maps, as described above.</p>
+    <p>TriExport contains no advertising frameworks. The only network calls the App makes by itself are diagnostics sent to Sentry and requests to Apple Maps, as described above.</p>
 
     <hr>
 
     <h2>Legal Basis for Processing (GDPR)</h2>
     <p>For users in the European Economic Area, the United Kingdom, or Switzerland: all processing of Your workout data occurs locally on Your Device and We never receive or store that data, so no controller-side processing of HealthKit data under the GDPR takes place. Apple acts as the data controller for HealthKit data on Your Device in accordance with Apple's Privacy Policy.</p>
-    <p>For crash and error reporting via Sentry, the legal basis is Our <strong>legitimate interest</strong> (Article 6(1)(f) GDPR) in maintaining a stable and functional application. Only the technical diagnostic data listed under Crash and Error Reporting is processed — no workout content or user-identifying information is included.</p>
+    <p>For diagnostics via Sentry, the legal basis is Our <strong>legitimate interest</strong> (Article 6(1)(f) GDPR) in maintaining a stable and functional application. Only the technical diagnostic data listed under Crash, Error and Performance Diagnostics is processed — no workout content or user-identifying information is included.</p>
 
     <hr>
 
@@ -218,7 +224,7 @@
     <hr>
 
     <h2>Data Storage and Security</h2>
-    <p>All workout data and generated GPX files remain on Your Device. The App transmits only anonymous crash diagnostic data to Sentry over HTTPS (see the Crash and Error Reporting section above). You are solely responsible for the security of Your Device and Your iCloud account in accordance with Apple's terms and privacy policy.</p>
+    <p>All workout data and generated GPX files remain on Your Device. The App transmits only the diagnostic data described above to Sentry over HTTPS (see the Crash, Error and Performance Diagnostics section). You are solely responsible for the security of Your Device and Your iCloud account in accordance with Apple's terms and privacy policy.</p>
     <p>We retain no Personal Data on Our own systems.</p>
 
     <hr>
