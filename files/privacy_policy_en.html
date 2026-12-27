@@ -4,119 +4,118 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TriExport – Privacy Policy</title>
+  <meta name="theme-color" content="#0088FF" />
+  <link rel="icon" href="../img/icon.png" />
   <style>
+    /* Same look as the landing page (style.css), kept in one file. */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
-      color: #1a1a1a;
-      background: #ffffff;
-      padding: 2rem 1rem 4rem;
+      font: 400 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0B0B0D;
+      background: #F2F2F7;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
-    .container {
+    .bar {
+      padding: 24px 20px calc(24px + 5vw);
+      background: #0088FF;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5vw), 50% 100%, 0 calc(100% - 5vw));
+    }
+
+    .bar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       max-width: 760px;
       margin: 0 auto;
+      color: inherit;
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-stretch: condensed;
+      letter-spacing: -.01em;
+      text-decoration: none;
+    }
+
+    .bar img { display: block; width: 44px; height: 44px; }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: clamp(32px, 6vw, 64px) 20px 80px;
+    }
+
+    h1, h2 {
+      font-weight: 800;
+      font-stretch: condensed;
+      letter-spacing: -.02em;
+      line-height: 1;
+      text-wrap: balance;
     }
 
     h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
+      font-size: clamp(3.25rem, 9vw, 5.25rem);
+      line-height: .93;
+      margin-bottom: 1rem;
     }
 
     .last-updated {
-      font-size: 0.9rem;
-      color: #666;
+      color: #55555c;
       margin-bottom: 1.5rem;
     }
 
-    .intro {
-      margin-bottom: 2rem;
-      color: #333;
-    }
+    .intro { font-size: 1.1875rem; }
 
     hr {
       border: none;
-      border-top: 1px solid #e0e0e0;
+      border-top: 1px solid #d5d5dc;
       margin: 2.5rem 0;
     }
 
     h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-top: 2.5rem;
-      margin-bottom: 0.75rem;
-      color: #111;
+      font-size: 2.125rem;
+      margin-bottom: 1rem;
     }
 
     h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-top: 1.5rem;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
       margin-bottom: 0.5rem;
-      color: #222;
     }
 
-    p {
-      margin-bottom: 1rem;
-      color: #333;
-    }
+    p { margin-bottom: 1rem; }
 
-    ul {
-      margin: 0.5rem 0 1rem 1.5rem;
-      color: #333;
-    }
+    ul { margin: 0.5rem 0 1rem 1.5rem; }
 
-    ul li {
-      margin-bottom: 0.4rem;
-    }
+    ul li { margin-bottom: 0.4rem; }
 
     a {
-      color: #0066cc;
-      text-decoration: none;
+      color: inherit;
+      font-weight: 600;
+      text-underline-offset: .2em;
+      overflow-wrap: anywhere;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
+    a:hover { text-decoration-thickness: .14em; }
 
-    .address-block {
-      background: #f5f5f7;
-      border-left: 3px solid #cccccc;
-      padding: 0.75rem 1rem;
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+
+    .address-block, .not-collected {
+      background: #fff;
+      border-radius: 24px;
+      padding: 1.25rem 1.5rem;
       margin: 1rem 0;
-      border-radius: 0 4px 4px 0;
-      font-size: 0.95rem;
-      line-height: 1.6;
     }
 
-    .address-block strong {
-      display: block;
-      margin-bottom: 0.1rem;
-    }
+    .address-block strong { display: block; }
 
-    .not-collected {
-      background: #f0faf0;
-      border-left: 3px solid #4caf50;
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      border-radius: 0 4px 4px 0;
-    }
-
-    .not-collected ul {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.5rem; }
-      h2 { font-size: 1.15rem; }
-    }
+    .not-collected ul { margin-bottom: 0; }
   </style>
 </head>
 <body>
+  <header class="bar"><a href="../"><img src="../img/icon.png" alt="" width="256" height="256">TriExport</a></header>
   <div class="container">
 
     <h1>Privacy Policy</h1>

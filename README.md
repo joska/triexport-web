@@ -6,8 +6,8 @@ Lives at https://triexport.sekava.dev.
 
 ## Layout
 
-- `index.html` — landing / support page (Tailwind via Play CDN)
-- `img/` — app icon, screenshots, App Store badges
+- `index.html`, `style.css` — landing / support page, no build step
+- `img/` — app icon, app screens, App Store badges
 - `files/` — externally linked legal docs (privacy policy)
 
 ## Local preview
@@ -17,3 +17,13 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000/>.
+
+## App screens
+
+The panels repeat the App Store images from the app's repo (`AppStore/` in `josefsekava-org/triExport`), so change both together. `img/screen-*.webp` are the captures in `AppStore/screens/`, 800 px wide. `img/card-*.webp` are the enlarged cards, cut from the same captures at full size:
+
+```sh
+magick detail.png -alpha off -crop 1200x924+60+915  +repage legs.png
+magick map.png    -alpha off -crop 1200x659+60+1691 +repage map-card.png
+magick list.png   -alpha off -crop 1200x1240+60+562 +repage list-card.png
+```
