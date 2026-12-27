@@ -1,0 +1,151 @@
+/* The landing page follows the App Store images (AppStore/index.html in the triExport repo):
+   one flat colour per panel, condensed black headlines, and each panel ending in the arrow
+   from the app icon, pointing on to the next one. */
+:root {
+  --swim: #0088FF;
+  --bike: #FF8D28;
+  --run: #34C759;
+  --ink: #0B0B0D;
+  --paper: #F2F2F7;
+  --point: clamp(36px, 8vw, 116px);   /* depth of the arrow a panel ends in */
+  --edge: max(clamp(20px, 5vw, 64px), calc((100vw - 1200px) / 2));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1.125rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, dl, dd { margin: 0; }
+img { display: block; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
+a:hover { text-decoration-thickness: .16em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+
+h1, h2 {
+  font-size: clamp(3.25rem, 7.4vw, 6.75rem);
+  font-weight: 800;
+  font-stretch: condensed;
+  line-height: .93;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+
+/* Panels */
+.panel {
+  position: relative;
+  background: var(--bg);
+  color: var(--fg, var(--ink));
+  margin-top: calc(-1 * var(--point));
+  padding: calc(var(--point) + clamp(48px, 7vw, 104px)) var(--edge) 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--point)), 50% 100%, 0 calc(100% - var(--point)));
+}
+.panel:nth-of-type(1) { z-index: 6; margin-top: 0; padding-top: 0; }
+.panel:nth-of-type(2) { z-index: 5; }
+.panel:nth-of-type(3) { z-index: 4; }
+.panel:nth-of-type(4) { z-index: 3; }
+.panel:nth-of-type(5) { z-index: 2; }
+.panel:nth-of-type(6) { z-index: 1; }
+.whole { padding-bottom: calc(var(--point) + clamp(32px, 4vw, 56px)); }
+
+.split { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.split.flip { grid-template-columns: 1fr 1.2fr; }
+.flip > .text { order: 2; }
+.panel:not(.whole) .text { padding-bottom: var(--point); }   /* keeps the text clear of the arrow */
+.panel:not(.whole) .device { align-self: end; }
+.text p { margin-top: 1.5rem; max-width: 33rem; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.42; text-wrap: pretty; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 800; font-stretch: condensed; letter-spacing: -.01em; }
+.brand img { width: 44px; height: 44px; }
+.bar a { font-weight: 600; padding: 10px 0; }
+
+.store { display: inline-block; margin-top: 2rem; border-radius: 9px; }
+.store img { height: 54px; width: auto; }
+
+/* Phone with an enlarged card on top. Sizes are in units of the 1320 px App Store image. */
+.device { --w: clamp(250px, 27vw, 350px); --u: calc(var(--w) / 1040); position: relative; width: var(--w); height: calc(var(--h) * var(--u)); margin-inline: auto; }
+.phone {
+  position: relative;
+  padding: calc(24 * var(--u));
+  border-radius: calc(172 * var(--u));
+  background: var(--ink);
+  box-shadow: 0 0 0 calc(5 * var(--u)) #47474d, 0 calc(50 * var(--u)) calc(110 * var(--u)) rgba(0, 0, 0, .34);
+}
+.phone img { width: 100%; height: auto; border-radius: calc(150 * var(--u)); }
+.phone::after {
+  content: "";
+  position: absolute;
+  top: calc(54 * var(--u));
+  left: 50%;
+  width: calc(232 * var(--u));
+  height: calc(68 * var(--u));
+  transform: translateX(-50%);
+  border-radius: calc(40 * var(--u));
+  background: #000;
+}
+.card {
+  position: absolute;
+  top: calc(var(--t) * var(--u));
+  left: calc(-100 * var(--u));
+  width: calc(1240 * var(--u));
+  height: auto;
+  border-radius: calc(82 * var(--u));
+  box-shadow: 0 calc(44 * var(--u)) calc(100 * var(--u)) rgba(0, 0, 0, .4);
+}
+
+/* GPX files, as the arrows from the icon */
+.files { list-style: none; margin: 0 0 0 calc(-1 * var(--edge)); padding: 0; display: grid; gap: clamp(16px, 2vw, 28px); }
+.files li { filter: drop-shadow(0 10px 16px rgba(0, 40, 10, .28)); }
+.file {
+  --tip: clamp(44px, 5.4vw, 80px);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  padding: clamp(22px, 2.6vw, 38px) calc(var(--tip) + 8px) clamp(22px, 2.6vw, 38px) var(--edge);
+  background: #fff;
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+}
+.tile { flex: none; display: grid; place-items: center; width: clamp(56px, 5.4vw, 76px); aspect-ratio: 1; border-radius: 30%; background: var(--c); }
+.tile img { width: 60%; height: 60%; object-fit: contain; }
+.file b { display: block; font-size: clamp(2.25rem, 3.8vw, 3.5rem); line-height: 1; font-weight: 800; font-stretch: condensed; letter-spacing: -.02em; }
+.file span span { display: block; margin-top: 4px; color: #55555c; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.2; }
+
+/* Metrics */
+.metrics { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; margin-top: clamp(40px, 5vw, 72px); }
+.metrics p { color: var(--c); font-family: ui-rounded, system-ui, sans-serif; font-weight: 600; font-size: clamp(5rem, 10.4vw, 9.5rem); line-height: 1.08; letter-spacing: -.03em; white-space: nowrap; }
+.metrics small { margin-left: .2em; font-size: .344em; letter-spacing: 0; }
+.note { margin-top: clamp(32px, 4vw, 56px); color: #a5a5ad; }
+
+/* Support, as a grouped list in the app */
+.support { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(32px, 6vw, 96px); padding: clamp(64px, 8vw, 120px) var(--edge); }
+.support h2 { font-size: clamp(3.25rem, 6vw, 5.25rem); }
+.support .text a { font-weight: 700; }
+.faq { background: #fff; border-radius: 28px; padding: 0 28px; }
+.faq > div { padding: 24px 0; }
+.faq > div + div { border-top: 1px solid #e3e3e8; }
+.faq dt { font-size: 1.1875rem; font-weight: 700; }
+.faq dd { margin-top: 6px; color: #55555c; font-size: 1.0625rem; font-weight: 400; }
+.faq dd a { color: var(--ink); font-weight: 600; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: 0 var(--edge); padding: 28px 0 40px; border-top: 1px solid #d5d5dc; color: #5f5f67; font-size: .9375rem; }
+
+@media (max-width: 800px) {
+  h1, h2, .support h2 { font-size: clamp(2.75rem, 15vw, 6rem); }
+  .split, .split.flip, .support { grid-template-columns: minmax(0, 1fr); }
+  .flip > .text { order: 0; }
+  .panel:not(.whole) .text { padding-bottom: 0; }
+  .device { --w: min(72vw, 360px); height: calc(var(--hm, var(--h)) * var(--u)); }
+  .files { margin-right: 12px; }
+  .metrics { display: block; }
+  .metrics p { font-size: min(28vw, 10rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
