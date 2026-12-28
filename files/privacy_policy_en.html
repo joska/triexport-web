@@ -119,7 +119,7 @@
   <div class="container">
 
     <h1>Privacy Policy</h1>
-    <p class="last-updated"><strong>Last updated: December 27, 2026</strong></p>
+    <p class="last-updated"><strong>Last updated: December 28, 2026</strong></p>
     <p class="intro">This Privacy Policy describes how TriExport ("the App"), developed by Josef Sekava, handles information when You use the App, and explains Your privacy rights.</p>
 
     <hr>
@@ -143,7 +143,7 @@
     <h2>Data We Access</h2>
 
     <h3>Apple HealthKit Workout Data</h3>
-    <p>TriExport requests read-only access to Your multisport workouts in Apple HealthKit. This includes, for the workouts You choose to export:</p>
+    <p>TriExport requests read-only access to Your multisport workouts in Apple HealthKit. This includes, for Your multisport workouts:</p>
     <ul>
       <li>Workout type, start time, and segment breakdown (swim, bike, run, transitions)</li>
       <li>GPS route data recorded by Apple Watch</li>
@@ -167,6 +167,7 @@
     <p>We use <strong>Sentry</strong> (Sentry, Inc., 45 Fremont Street, 8th Floor, San Francisco, CA 94105, USA) to improve App stability. When a crash or error occurs, Sentry may automatically collect:</p>
     <ul>
       <li>Device type and operating system version</li>
+      <li>The state of Your Device, such as battery level, free memory and screen orientation</li>
       <li>Language, region and time zone settings</li>
       <li>App version</li>
       <li>Error stack trace, the step that failed, and which kinds of screen were opened before it</li>
@@ -179,14 +180,27 @@
       <li>Short messages when the App can't continue, for example because Apple Health access is missing or no email app is set up</li>
     </ul>
     <p>This diagnostic data is used solely for diagnosing and fixing technical issues. We have configured Sentry so that it does <strong>not</strong> collect any user-identifying information or workout content. Diagnostic data is transmitted securely over HTTPS and retained by Sentry in accordance with their data retention policies. For more information, see <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry's Privacy Policy</a>.</p>
+    <p>Versions of the App before 1.2 also sent an ID of the installation that stayed the same between launches, and the titles of the screens opened before an error, which can name the kind of workout. Updating the App stops this.</p>
+
+    <h3>Emails and Diagnostic Reports</h3>
+    <p>The App sends no email by itself. If a route covers only part of a workout, it offers to prepare a diagnostic report, as an email or as text You can copy. You can read and change it, and nothing reaches Us unless You send it. The report contains:</p>
+    <ul>
+      <li>The App version, and the iOS version of Your iPhone</li>
+      <li>The device and system version that recorded the workout, and the app it came from</li>
+      <li>How long ago the workout ended</li>
+      <li>The sport, order and timing of each leg, counted in seconds from the start of the affected one</li>
+      <li>How much of that leg the route covers: the number of routes and GPS points, their timing and the app that recorded them, or the error if a route can't be read</li>
+    </ul>
+    <p>The report contains no locations. It does describe one of Your workouts, so send it only if You want Us to see that. A screenshot or anything else You attach is sent too.</p>
+    <p>When You write to Us, We receive Your email address, Your name if Your email shows it, and what You wrote. We use it only to answer You and to fix the problem, keep it no longer than that needs, and delete it sooner if You ask.</p>
 
     <h3>Data We Do Not Collect</h3>
     <div class="not-collected">
-      <p style="margin-bottom: 0.5rem;">Beyond the diagnostics above, We explicitly do <strong>not</strong> collect:</p>
+      <p style="margin-bottom: 0.5rem;">Beyond the diagnostics and emails above, We explicitly do <strong>not</strong> collect:</p>
       <ul>
-        <li>Names, email addresses, or any account information</li>
+        <li>Names or email addresses, unless You write to Us, and no account information</li>
         <li>Your precise location. The App never asks for it, and the GPS samples in Your HealthKit workouts leave Your Device only in files You share</li>
-        <li>Analytics about how You use the App, or advertising data</li>
+        <li>Advertising data, or analytics beyond the diagnostics described above</li>
         <li>Payment information</li>
         <li>Device contacts, photos, or camera data</li>
         <li>Any other Personal Data</li>
@@ -199,6 +213,7 @@
     <h2>Legal Basis for Processing (GDPR)</h2>
     <p>For users in the European Economic Area, the United Kingdom, or Switzerland: all processing of Your workout data occurs locally on Your Device and We never receive or store that data, so no controller-side processing of HealthKit data under the GDPR takes place. Apple acts as the data controller for HealthKit data on Your Device in accordance with Apple's Privacy Policy.</p>
     <p>For diagnostics via Sentry, the legal basis is Our <strong>legitimate interest</strong> (Article 6(1)(f) GDPR) in maintaining a stable and functional application. Only the technical diagnostic data listed under Crash, Error and Performance Diagnostics is processed — no workout content or user-identifying information is included.</p>
+    <p>For emails and diagnostic reports You send Us, the legal basis is Our <strong>legitimate interest</strong> (Article 6(1)(f) GDPR) in answering You and fixing problems.</p>
 
     <hr>
 
@@ -213,7 +228,7 @@
       <li><strong>Right to object</strong> — You can object to processing based on legitimate interests.</li>
       <li><strong>Right to withdraw consent</strong> — Where processing is based on consent, You may withdraw it at any time.</li>
     </ul>
-    <p>Because We hold no Personal Data about You at all, most of the above rights have no practical content with respect to Us. You can manage Your HealthKit data through Apple's Health app, and revoke the App's HealthKit access at any time in Your Device settings.</p>
+    <p>Unless You have written to Us, We hold no Personal Data that We can connect to You, so most of the above rights have no practical content with respect to Us. You can manage Your HealthKit data through Apple's Health app, and revoke the App's HealthKit access at any time in Your Device settings.</p>
     <p>You also have the right to lodge a complaint with a supervisory authority. In the Czech Republic, the competent authority is:</p>
     <div class="address-block">
       <strong>Úřad pro ochranu osobních údajů (ÚOOÚ)</strong>
@@ -225,7 +240,7 @@
 
     <h2>Data Storage and Security</h2>
     <p>All workout data and generated GPX files remain on Your Device. The App transmits only the diagnostic data described above to Sentry over HTTPS (see the Crash, Error and Performance Diagnostics section). You are solely responsible for the security of Your Device and Your iCloud account in accordance with Apple's terms and privacy policy.</p>
-    <p>We retain no Personal Data on Our own systems.</p>
+    <p>The only Personal Data We keep ourselves is in the emails You send Us.</p>
 
     <hr>
 
