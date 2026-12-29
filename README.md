@@ -18,6 +18,15 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000/>.
 
+## App icon
+
+`img/icon.png` is the app's default icon with rounded corners, made from `Design/icon.svg` in the app's repo:
+
+```sh
+magick icon.svg \( -size 1024x1024 xc:black -fill white -draw "roundrectangle 0,0 1023,1023 260,260" \) \
+  -alpha off -compose CopyOpacity -composite -resize 256x -strip PNG32:icon.png
+```
+
 ## App screens
 
 The panels repeat the App Store images from the app's repo (`AppStore/` in `josefsekava-org/triExport`), so change both together. `img/screen-*.webp` are the captures in `AppStore/screens/`, 800 px wide. `img/card-*.webp` are the enlarged cards, cut from the same captures at full size:
